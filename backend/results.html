@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Results — Digital Footprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav class="navbar">
+  <div class="logo">FOOTPRINT<span>.VIZ</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">HOME</a>
+    <a href="scan.html" class="nav-link">SCAN</a>
+    <a href="about.html" class="nav-link">ABOUT</a>
+  </div>
+</nav>
+
+<div class="results-page">
+
+  <!-- Identity Card -->
+  <div class="identity-section">
+    <div class="id-card">
+      <div class="id-header">
+        <div class="id-avatar" id="idAvatar">??</div>
+        <div>
+          <div class="id-name" id="idName">UNKNOWN_SUBJECT</div>
+          <div class="id-sub">DIGITAL IDENTITY PROFILE</div>
+        </div>
+        <div class="id-risk-badge" id="idRiskBadge">--</div>
+      </div>
+      <div class="id-stats">
+        <div class="id-stat"><span class="id-stat-val" id="statAge">--</span><span class="id-stat-label">EST. AGE RANGE</span></div>
+        <div class="id-stat"><span class="id-stat-val" id="statIncome">--</span><span class="id-stat-label">INCOME BRACKET</span></div>
+        <div class="id-stat"><span class="id-stat-val" id="statPoints">--</span><span class="id-stat-label">DATA POINTS</span></div>
+        <div class="id-stat"><span class="id-stat-val" id="statBrokers">--</span><span class="id-stat-label">BROKERS HOLDING DATA</span></div>
+      </div>
+      <div class="tag-row" id="tagRow"></div>
+    </div>
+  </div>
+
+  <!-- Threat Meter -->
+  <div class="threat-section">
+    <div class="threat-card">
+      <div class="threat-top">
+        <span class="threat-label">EXPOSURE RISK INDEX</span>
+        <span class="threat-value" id="threatValue">0%</span>
+      </div>
+      <div class="threat-bar-wrap">
+        <div class="threat-bar-fill" id="threatFill"></div>
+      </div>
+      <div class="threat-segments">
+        <span class="threat-seg">MINIMAL</span>
+        <span class="threat-seg">LOW</span>
+        <span class="threat-seg">MODERATE</span>
+        <span class="threat-seg">HIGH</span>
+        <span class="threat-seg">CRITICAL</span>
+      </div>
+      <div class="threat-status" id="threatStatus">SCANNING...</div>
+    </div>
+  </div>
+
+  <!-- AI Profile + Inferences -->
+  <div class="dual-section">
+    <div class="dashboard-card ai-card" data-label="AI_INFERENCES">
+      <ul id="aiInferences" class="inference-list"></ul>
+    </div>
+    <div class="profile-detail-card" data-label="DETAILED_PROFILE">
+      <div class="profile-row">
+        <span class="profile-key">AGE_ESTIMATE</span>
+        <span class="profile-val" id="profileAge">--</span>
+      </div>
+      <div class="profile-row">
+        <span class="profile-key">INCOME_BRACKET</span>
+        <span class="profile-val" id="profileIncome">--</span>
+      </div>
+      <div class="profile-row">
+        <span class="profile-key">CONFIDENCE</span>
+        <span class="profile-val" id="profileConf">--</span>
+      </div>
+      <div class="profile-divider"></div>
+      <div class="profile-label">INFERRED_INTERESTS</div>
+      <div class="interests-grid" id="interestsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Comparison Chart -->
+  <div class="comparison-section">
+    <div class="section-heading" data-label="YOU_VS_AVERAGE">
+      <span>YOUR EXPOSURE VS AVERAGE USER</span>
+    </div>
+    <div class="chart-card wide-chart" data-title="COMPARISON_ANALYSIS">
+      <canvas id="comparisonChart"></canvas>
+    </div>
+  </div>
+  <!-- Archetype Comparison -->
+<div class="archetype-section" style="margin-bottom:24px;">
+  <div class="section-heading" data-label="ARCHETYPE_COMPARISON">
+    <span>YOUR RISK VS USER ARCHETYPES</span>
+  </div>
+  <div class="arch-grid" id="archGrid"></div>
+</div>
+  <!-- Privacy Score Breakdown -->
+<div class="privacy-breakdown-section" style="margin-bottom:24px;">
+  <div class="section-heading" data-label="PRIVACY_DIMENSIONS">
+    <span>RISK BREAKDOWN — 4 DIMENSIONS</span>
+  </div>
+  <div class="priv-grid" id="privGrid"></div>
+</div>
+
+<!-- Action Plan -->
+<div class="action-plan-section" style="margin-bottom:24px;">
+  <div class="threat-card">
+    <div class="threat-card-label">ACTION_PLAN — REDUCE YOUR EXPOSURE</div>
+    <div id="actionPlan" class="action-list"></div>
+  </div>
+</div>
+
+  <!-- Charts Row -->
+  <div class="charts-section">
+    <div class="chart-card" data-title="ACTIVITY_DIST"><canvas id="pieChart"></canvas></div>
+    <div class="chart-card" data-title="BEHAVIOR_RADAR"><canvas id="radarChart"></canvas></div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-card">
+    <div class="timeline">
+      <div class="timeline-step" id="step-1"><div class="icon">👤</div><p>USER_INPUT</p></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-step" id="step-2"><div class="icon">📡</div><p>COLLECTION</p></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-step" id="step-3"><div class="icon">🤖</div><p>AI_ANALYSIS</p></div>
+      <div class="timeline-line"></div>
+      <div class="timeline-step" id="step-4"><div class="icon">🧠</div><p>PROFILE_BUILT</p></div>
+    </div>
+  </div>
+
+  <div class="results-footer">
+    <a href="scan.html" class="generate-btn" style="text-decoration:none; display:inline-block;">RUN NEW SCAN</a>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

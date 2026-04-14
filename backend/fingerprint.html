@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Browser Fingerprint — Digital Footprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav class="navbar">
+  <div class="logo">FOOTPRINT<span>.VIZ</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">HOME</a>
+    <a href="scan.html" class="nav-link">SCAN</a>
+    <a href="fingerprint.html" class="nav-link active">FINGERPRINT</a>
+    <a href="about.html" class="nav-link">ABOUT</a>
+  </div>
+</nav>
+
+<div class="scan-page">
+  <div class="scan-header">
+    <div class="hero-badge">// LIVE DATA COLLECTION //</div>
+    <h1 class="gradient-text" style="font-size:clamp(20px,4vw,36px);">BROWSER_FINGERPRINT</h1>
+    <p style="font-family:var(--mono);font-size:12px;color:var(--text-muted);margin-top:10px;letter-spacing:1px;">
+      This data is being read from YOUR browser right now. No server. No form. Just JavaScript.
+    </p>
+  </div>
+
+  <div class="fp-grid" id="fpGrid">
+    <div class="fp-loading">SCANNING BROWSER...</div>
+  </div>
+
+  <div class="fp-hash-section">
+    <div class="threat-card" style="margin-top:24px;">
+      <div class="threat-card-label">UNIQUE_FINGERPRINT_HASH</div>
+      <div class="fp-hash" id="fpHash">COMPUTING...</div>
+      <p style="font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-top:12px;line-height:1.8;">
+        This hash uniquely identifies your browser across websites — even in incognito mode, even without cookies.
+        Advertisers use exactly this technique to track you persistently.
+      </p>
+    </div>
+  </div>
+
+  <div class="fp-canvas-section">
+    <div class="threat-card" style="margin-top:16px;">
+      <div class="threat-card-label">CANVAS_FINGERPRINT</div>
+      <p style="font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.8;">
+        Your GPU renders this text slightly differently than every other device. The pixel differences create a unique signature.
+      </p>
+      <canvas id="canvasDemo" width="400" height="60" style="border:1px solid var(--border-green);border-radius:2px;max-width:100%;display:block;"></canvas>
+      <div style="margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--text-muted);">
+        Canvas hash: <span id="canvasHash" style="color:var(--green);">--</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fp-score-section" style="margin-top:24px;">
+    <div class="threat-card">
+      <div class="threat-card-label">TRACKABILITY_SCORE</div>
+      <div class="threat-top">
+        <span class="threat-label">HOW UNIQUELY IDENTIFIABLE ARE YOU?</span>
+        <span class="threat-value" id="fpScore">--</span>
+      </div>
+      <div class="threat-bar-wrap">
+        <div class="threat-bar-fill" id="fpFill"></div>
+      </div>
+      <div class="threat-status" id="fpStatus">CALCULATING...</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:32px;">
+    <a href="scan.html" class="generate-btn" style="text-decoration:none;display:inline-block;">RUN FULL ANALYSIS →</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html> fingerprint.html

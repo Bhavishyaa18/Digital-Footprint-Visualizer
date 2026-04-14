@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scan — Digital Footprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav class="navbar">
+  <div class="logo">FOOTPRINT<span>.VIZ</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">HOME</a>
+    <a href="scan.html" class="nav-link active">SCAN</a>
+    <a href="about.html" class="nav-link">ABOUT</a>
+  </div>
+</nav>
+
+<div class="scan-page">
+  <div class="scan-header">
+    <div class="hero-badge">// IDENTITY SCANNER //</div>
+    <h1 class="gradient-text" style="font-size: clamp(22px,4vw,38px);">CONFIGURE_SCAN</h1>
+  </div>
+
+  <div class="glass-card">
+    <div class="input-group">
+      <label class="input-label">SUBJECT_IDENTIFIER</label>
+      <input type="text" id="userName" class="cyber-input" placeholder="enter your name or alias..." maxlength="32"/>
+    </div>
+
+    <div class="section-title">// SELECT_ACTIVITY_VECTORS //</div>
+    <div class="activity-grid">
+
+  <label class="activity-card">
+    <input type="checkbox" value="Social Media">
+    <div class="act-content">
+      <span class="activity-icon">📱</span>
+      <span class="activity-label">SOCIAL_MEDIA</span>
+      <span class="activity-sub">posts, likes, shares, DMs</span>
+      <span class="risk-badge high">HIGH RISK</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Search Behavior">
+    <div class="act-content">
+      <span class="activity-icon">🔍</span>
+      <span class="activity-label">SEARCH_BEHAVIOR</span>
+      <span class="activity-sub">queries, autocomplete, history</span>
+      <span class="risk-badge medium">MED RISK</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Online Shopping">
+    <div class="act-content">
+      <span class="activity-icon">🛒</span>
+      <span class="activity-label">ONLINE_SHOPPING</span>
+      <span class="activity-sub">purchases, wishlists, carts</span>
+      <span class="risk-badge medium">MED RISK</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Content Consumption">
+    <div class="act-content">
+      <span class="activity-icon">🎥</span>
+      <span class="activity-label">CONTENT_STREAM</span>
+      <span class="activity-sub">watch time, skips, replays</span>
+      <span class="risk-badge low">LOW RISK</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Browsing">
+    <div class="act-content">
+      <span class="activity-icon">🌐</span>
+      <span class="activity-label">BROWSE_FREQ</span>
+      <span class="activity-sub">cookies, tabs, visit duration</span>
+      <span class="risk-badge high">HIGH RISK</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Location Services">
+    <div class="act-content">
+      <span class="activity-icon">📍</span>
+      <span class="activity-label">LOCATION_SVC</span>
+      <span class="activity-sub">GPS, check-ins, movement</span>
+      <span class="risk-badge critical">CRITICAL</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Health Apps">
+    <div class="act-content">
+      <span class="activity-icon">❤️</span>
+      <span class="activity-label">HEALTH_APPS</span>
+      <span class="activity-sub">steps, heart rate, sleep, cycle</span>
+      <span class="risk-badge critical">CRITICAL</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Banking">
+    <div class="act-content">
+      <span class="activity-icon">🏦</span>
+      <span class="activity-label">BANKING_FINANCE</span>
+      <span class="activity-sub">transactions, balances, loans</span>
+      <span class="risk-badge critical">CRITICAL</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Voice Assistants">
+    <div class="act-content">
+      <span class="activity-icon">🎙️</span>
+      <span class="activity-label">VOICE_ASSISTANT</span>
+      <span class="activity-sub">commands, always-on mic, habits</span>
+      <span class="risk-badge high">HIGH RISK</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Smart TV">
+    <div class="act-content">
+      <span class="activity-icon">📺</span>
+      <span class="activity-label">SMART_TV</span>
+      <span class="activity-sub">ACR tracking, viewing habits</span>
+      <span class="risk-badge medium">MED RISK</span>
+    </div>
+  </label>
+
+  <label class="activity-card">
+    <input type="checkbox" value="Gaming">
+    <div class="act-content">
+      <span class="activity-icon">🎮</span>
+      <span class="activity-label">GAMING</span>
+      <span class="activity-sub">playtime, purchases, friends</span>
+      <span class="risk-badge medium">MED RISK</span>
+    </div>
+  </label>
+
+</div>
+
+    <div class="selected-count" id="selectedCount">0 / 11 vectors selected</div>
+    <button class="generate-btn" onclick="startAIAnalysis()">EXECUTE SCAN</button>
+  </div>
+</div>
+
+<div id="loadingScreen" class="loading-screen">
+  <div class="loader-card">
+    <div class="loader-icon">🤖</div>
+    <h2>ANALYZING SUBJECT</h2>
+    <p id="loadingText">collecting activity signals</p>
+    <div class="scan-bar"></div>
+    <div class="loader-log" id="loaderLog"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

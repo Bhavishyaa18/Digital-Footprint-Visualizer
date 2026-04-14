@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Digital Footprint Visualizer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav class="navbar">
+  <div class="logo">FOOTPRINT<span>.VIZ</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link active">HOME</a>
+    <a href="scan.html" class="nav-link">SCAN</a>
+    <a href="about.html" class="nav-link">ABOUT</a>
+  </div>
+</nav>
+
+<section class="home-hero">
+  <div class="hero-badge">// SYSTEM ONLINE //</div>
+  <h1 class="gradient-text" id="heroTitle">DIGITAL_FOOTPRINT<br>VISUALIZER</h1>
+  <p class="hero-sub">Every click. Every search. Every scroll.<br>The AI already knows who you are.</p>
+  <a href="scan.html" class="cta-btn">INITIATE SCAN →</a>
+
+  <div class="stat-strip">
+    <div class="stat-item"><span class="stat-num" data-target="4200">0</span><span class="stat-label">DATA POINTS / USER</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><span class="stat-num" data-target="532">0</span><span class="stat-label">DATA BROKERS ACTIVE</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><span class="stat-num" data-target="98">0</span><span class="stat-label">% PROFILES SOLD</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat-item"><span class="stat-num" data-target="7">0</span><span class="stat-label">INFERENCES / ACTION</span></div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon">🧠</div>
+      <h3>AI PROFILING</h3>
+      <p>See exactly what an AI system infers about your age, income, interests and behavior from routine digital activity.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <h3>EXPOSURE SCORE</h3>
+      <p>Get a threat-level score showing how exposed your digital identity is compared to the average internet user.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔍</div>
+      <h3>DEEP COMPARISON</h3>
+      <p>Compare your data footprint activity-by-activity against the average user profile across six key data categories.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <h3>REAL-TIME ANALYSIS</h3>
+      <p>Instant behavioral inference engine maps your selections to real-world data broker profiling patterns.</p>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

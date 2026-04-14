@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Data Spread Timeline — Digital Footprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav class="navbar">
+  <div class="logo">FOOTPRINT<span>.VIZ</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">HOME</a>
+    <a href="scan.html" class="nav-link">SCAN</a>
+    <a href="fingerprint.html" class="nav-link">FINGERPRINT</a>
+    <a href="about.html" class="nav-link">ABOUT</a>
+  </div>
+</nav>
+
+<div class="scan-page">
+  <div class="scan-header">
+    <div class="hero-badge">// DATA PROPAGATION MAP //</div>
+    <h1 class="gradient-text" style="font-size:clamp(20px,4vw,36px);">DATA_SPREAD_TIMELINE</h1>
+    <p style="font-family:var(--mono);font-size:12px;color:var(--text-muted);margin-top:10px;letter-spacing:1px;">
+      What happens to your data after you act. Every action leaves a chain.
+    </p>
+  </div>
+
+  <div id="noData" style="display:none;text-align:center;padding:60px 20px;">
+    <p style="font-family:var(--mono);color:var(--text-muted);font-size:13px;">No scan data found.</p>
+    <a href="scan.html" class="generate-btn" style="text-decoration:none;display:inline-block;margin-top:20px;">RUN A SCAN FIRST</a>
+  </div>
+
+  <div id="timelineContent">
+    <div class="tl-legend">
+      <div class="tl-legend-item"><span class="tl-dot" style="background:var(--green)"></span>YOU act</div>
+      <div class="tl-legend-item"><span class="tl-dot" style="background:#B400FF"></span>Platform collects</div>
+      <div class="tl-legend-item"><span class="tl-dot" style="background:#FF8C00"></span>Broker receives</div>
+      <div class="tl-legend-item"><span class="tl-dot" style="background:#FF3860"></span>3rd parties</div>
+    </div>
+
+    <div id="tlActivities"></div>
+
+    <div class="tl-global-card">
+      <div class="threat-card" style="margin-top:24px;">
+        <div class="threat-card-label">DATA_PERMANENCE_INDEX</div>
+        <p style="font-family:var(--mono);font-size:12px;color:var(--text-muted);line-height:1.9;margin-bottom:16px;">
+          Once your data enters a broker's database, deletion is legally possible under GDPR/CCPA — but practically difficult.
+          Studies show only 36% of opt-out requests are fully honoured within 30 days.
+        </p>
+        <div class="tl-broker-grid" id="tlBrokerGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

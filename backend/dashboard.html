@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Footprint Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<nav class="navbar">
+  <h2 class="logo">AI Footprint Dashboard</h2>
+  <button class="reset-btn" onclick="resetData()">← New Analysis</button>
+</nav>
+
+<div class="dashboard-container">
+  <div class="dashboard-card user-card">
+    <h3>Selected Activities</h3>
+    <ul id="userActions" class="inference-list"></ul>
+  </div>
+  <div class="dashboard-card ai-card">
+    <h3>AI Inferred Profile</h3>
+    <ul id="aiInferences" class="inference-list"></ul>
+  </div>
+</div>
+
+<div class="score-section">
+  <div class="score-card">
+    <p class="score-label">Footprint Score</p>
+    <div class="circle">
+      <span id="scoreValue">0%</span>
+    </div>
+    <p id="riskLevel" class="risk-label"></p>
+  </div>
+</div>
+
+<div class="explanation-card">
+  <h3>How AI Generated These Inferences</h3>
+  <p>The AI maps your selected digital activities to behavioral patterns used in real-world profiling systems — inferring interests, engagement levels, and your exposure risk across advertising, data brokers, and surveillance systems.</p>
+</div>
+
+<div class="timeline-card">
+  <h3>Digital Footprint Processing Flow</h3>
+  <div class="timeline">
+    <div class="timeline-step active" id="step-1"><div class="icon">👤</div><p>User Actions</p></div>
+    <div class="timeline-line"></div>
+    <div class="timeline-step" id="step-2"><div class="icon">📡</div><p>Data Collection</p></div>
+    <div class="timeline-line"></div>
+    <div class="timeline-step" id="step-3"><div class="icon">🤖</div><p>AI Analysis</p></div>
+    <div class="timeline-line"></div>
+    <div class="timeline-step" id="step-4"><div class="icon">🧠</div><p>Profile Built</p></div>
+  </div>
+</div>
+
+<div class="charts-section">
+  <div class="chart-card"><h3>Activity Distribution</h3><canvas id="pieChart"></canvas></div>
+  <div class="chart-card"><h3>Engagement Analytics</h3><canvas id="barChart"></canvas></div>
+  <div class="chart-card"><h3>Behavioral Pattern</h3><canvas id="radarChart"></canvas></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
